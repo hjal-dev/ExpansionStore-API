@@ -1,0 +1,193 @@
+{
+  "locale": {
+    "en": {
+      "menu.4ffe76f61be3f00a4907112f.name": "Camo Store",
+      "offer.bd544b29bbbe253e3402a96e.name": "Woodland M4A1",
+      "offer.bd544b29bbbe253e3402a96e.subtitle": "Rifle and ammo",
+      "offer.bd544b29bbbe253e3402a96e.description": "A complete M4A1 with 60 rounds of M855.",
+      "offer.bd544b29bbbe253e3402a96e.additionalSubtitle": "",
+      "offer.bd544b29bbbe253e3402a96e.additionalSubtitleLabel": "Example",
+      "offer.36292f7e5123adb29daa39ae.name": "Woodland top",
+      "offer.36292f7e5123adb29daa39ae.subtitle": "USEC Woodland Infiltrator",
+      "offer.36292f7e5123adb29daa39ae.description": "A top for your PMC. Sold once per profile.",
+      "offer.36292f7e5123adb29daa39ae.additionalSubtitle": "",
+      "offer.36292f7e5123adb29daa39ae.additionalSubtitleLabel": "",
+      "offer.cad3fd41c4d9c16966974e90.name": "Mystery medkit",
+      "offer.cad3fd41c4d9c16966974e90.subtitle": "One of three",
+      "offer.cad3fd41c4d9c16966974e90.description": "One random medkit out of three. Needs the task Debut.",
+      "offer.cad3fd41c4d9c16966974e90.additionalSubtitle": "",
+      "offer.cad3fd41c4d9c16966974e90.additionalSubtitleLabel": ""
+    }
+  },
+  "menu": [
+    {
+      "id": "4ffe76f61be3f00a4907112f",
+      "pageId": "e5007e1350941f7dcb3451db",
+      "parentId": null,
+      "nameKey": "menu.4ffe76f61be3f00a4907112f.name",
+      "order": 100,
+      "iconUrl": "/files/shop/8119ee332440aa035fe4efa0.webp",
+      "selectedIconUrl": "/files/shop/e61a6ed29b908b8d356e0245.webp",
+      "soundTheme": null,
+      "labels": []
+    }
+  ],
+  "pages": [
+    {
+      "id": "e5007e1350941f7dcb3451db",
+      "blocks": [
+        {
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "offerId": "bd544b29bbbe253e3402a96e",
+          "nameKey": "offer.bd544b29bbbe253e3402a96e.name",
+          "subtitleKey": "offer.bd544b29bbbe253e3402a96e.subtitle",
+          "additionalSubtitleKey": "offer.bd544b29bbbe253e3402a96e.additionalSubtitle",
+          "additionalSubtitleLabelKey": "offer.bd544b29bbbe253e3402a96e.additionalSubtitleLabel",
+          "purchasePopupImage": "/files/shop/5af164ae618ec63ed921dc1d.webp",
+          "images": [
+            "/files/shop/5af164ae618ec63ed921dc1d.webp"
+          ],
+          "aspectRatio": "1:2",
+          "countable": true,
+          "purchaseMethod": "INTERNAL_CURRENCY",
+          "itemsCount": 1,
+          "tags": [],
+          "scope": [
+            "EFT"
+          ],
+          "type": "OFFER"
+        },
+        {
+          "position": {
+            "x": 2,
+            "y": 0
+          },
+          "offerId": "36292f7e5123adb29daa39ae",
+          "nameKey": "offer.36292f7e5123adb29daa39ae.name",
+          "subtitleKey": "offer.36292f7e5123adb29daa39ae.subtitle",
+          "additionalSubtitleKey": "offer.36292f7e5123adb29daa39ae.additionalSubtitle",
+          "additionalSubtitleLabelKey": "offer.36292f7e5123adb29daa39ae.additionalSubtitleLabel",
+          "purchasePopupImage": "/files/shop/d3ed2fc5e6028fe2bb96ccac.webp",
+          "images": [
+            "/files/shop/0b4ff16ce717b9b68a0de899.webp"
+          ],
+          "aspectRatio": "1:1",
+          "countable": false,
+          "purchaseMethod": "INTERNAL_CURRENCY",
+          "itemsCount": 1,
+          "tags": [],
+          "scope": [
+            "EFT"
+          ],
+          "type": "OFFER"
+        },
+        {
+          "position": {
+            "x": 3,
+            "y": 0
+          },
+          "offerId": "cad3fd41c4d9c16966974e90",
+          "nameKey": "offer.cad3fd41c4d9c16966974e90.name",
+          "subtitleKey": "offer.cad3fd41c4d9c16966974e90.subtitle",
+          "additionalSubtitleKey": "offer.cad3fd41c4d9c16966974e90.additionalSubtitle",
+          "additionalSubtitleLabelKey": "offer.cad3fd41c4d9c16966974e90.additionalSubtitleLabel",
+          "purchasePopupImage": "/files/shop/47a47d666e5a80420935b98a.webp",
+          "images": [
+            "/files/shop/8cce0f410e5b186618f43cf3.webp"
+          ],
+          "aspectRatio": "1:1",
+          "countable": true,
+          "purchaseMethod": "INTERNAL_CURRENCY",
+          "itemsCount": 1,
+          "tags": [],
+          "scope": [
+            "EFT"
+          ],
+          "type": "OFFER"
+        }
+      ]
+    }
+  ],
+  "offers": [
+    {
+      "id": "bd544b29bbbe253e3402a96e",
+      "nameKey": "offer.bd544b29bbbe253e3402a96e.name",
+      "descriptionKey": "offer.bd544b29bbbe253e3402a96e.description",
+      "subtitleKey": "offer.bd544b29bbbe253e3402a96e.subtitle",
+      "countable": true,
+      "detailImages": [
+        {
+          "url": "/files/shop/5af164ae618ec63ed921dc1d.webp",
+          "thumbUrl": "/files/shop/5af164ae618ec63ed921dc1d.webp"
+        }
+      ],
+      "purchaseMethod": "INTERNAL_CURRENCY",
+      "items": [],
+      "tags": [],
+      "relatedOffers": [],
+      "showBundleComposition": false
+    },
+    {
+      "id": "36292f7e5123adb29daa39ae",
+      "nameKey": "offer.36292f7e5123adb29daa39ae.name",
+      "descriptionKey": "offer.36292f7e5123adb29daa39ae.description",
+      "subtitleKey": "offer.36292f7e5123adb29daa39ae.subtitle",
+      "countable": false,
+      "detailImages": [
+        {
+          "url": "/files/shop/d3ed2fc5e6028fe2bb96ccac.webp",
+          "thumbUrl": "/files/shop/0b4ff16ce717b9b68a0de899.webp"
+        }
+      ],
+      "purchaseMethod": "INTERNAL_CURRENCY",
+      "items": [],
+      "tags": [],
+      "relatedOffers": [],
+      "showBundleComposition": false
+    },
+    {
+      "id": "cad3fd41c4d9c16966974e90",
+      "nameKey": "offer.cad3fd41c4d9c16966974e90.name",
+      "descriptionKey": "offer.cad3fd41c4d9c16966974e90.description",
+      "subtitleKey": "offer.cad3fd41c4d9c16966974e90.subtitle",
+      "countable": true,
+      "detailImages": [
+        {
+          "url": "/files/shop/47a47d666e5a80420935b98a.webp",
+          "thumbUrl": "/files/shop/8cce0f410e5b186618f43cf3.webp"
+        }
+      ],
+      "purchaseMethod": "INTERNAL_CURRENCY",
+      "items": [],
+      "tags": [],
+      "relatedOffers": [],
+      "showBundleComposition": false
+    }
+  ],
+  "prices": [
+    {
+      "id": "bd544b29bbbe253e3402a96e",
+      "amount": 150,
+      "amountWithDiscount": 150,
+      "multiplier": 1,
+      "status": "AVAILABLE"
+    },
+    {
+      "id": "36292f7e5123adb29daa39ae",
+      "amount": 200,
+      "amountWithDiscount": 200,
+      "multiplier": 1,
+      "status": "AVAILABLE"
+    },
+    {
+      "id": "cad3fd41c4d9c16966974e90",
+      "amount": 25,
+      "amountWithDiscount": 25,
+      "multiplier": 1,
+      "status": "AVAILABLE"
+    }
+  ]
+}

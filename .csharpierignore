@@ -1,0 +1,7 @@
+References/
+Release/
+**/bin/
+**/obj/
+*.csproj
+*.xaml
+*.props

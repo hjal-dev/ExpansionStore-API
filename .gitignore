@@ -1,0 +1,8 @@
+/References/
+
+bin/
+obj/
+/Release/
+/Backups/
+.vs/
+*.user

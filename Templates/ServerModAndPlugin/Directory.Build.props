@@ -1,0 +1,13 @@
+<Project>
+  <PropertyGroup>
+    <!-- The folder with EscapeFromTarkov.exe. Change it here if SPT moves. -->
+    <SptFolder Condition="'$(SptFolder)' == ''">SPT_FOLDER_HERE</SptFolder>
+    <SptServer>$(SptFolder)\SPT_Runtime</SptServer>
+    <SptManaged>$(SptFolder)\EscapeFromTarkov_Data\Managed</SptManaged>
+  </PropertyGroup>
+
+  <Target Name="CheckSptFolder" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(SptServer)\SPTarkov.Server.Core.dll')" Text="SPT not found in '$(SptFolder)'. Set SptFolder in Directory.Build.props." />
+    <Error Condition="!Exists('$(SptServer)\user\mods\ExpansionStore\ExpansionStore.Api.dll')" Text="The Expansion Store isn't installed in '$(SptFolder)'. Install it first." />
+  </Target>
+</Project>

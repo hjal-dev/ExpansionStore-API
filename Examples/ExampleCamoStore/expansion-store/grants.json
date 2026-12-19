@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "offers": {
+    "bd544b29bbbe253e3402a96e": {
+      "name": "Woodland M4A1",
+      "kind": "forge",
+      "countable": true,
+      "items": [
+        {
+          "tpl": "54527a984bdc2d4e668b4567",
+          "count": 60
+        }
+      ],
+      "itemTree": [
+        {
+          "_id": "0242486248f5d4f9b2afaa96",
+          "_tpl": "5447a9cd4bdc2dbd208b4567",
+          "upd": {
+            "Repairable": {
+              "Durability": 100,
+              "MaxDurability": 100
+            }
+          }
+        },
+        {
+          "_id": "036f02aeb02b2769c52e6fe4",
+          "_tpl": "55d4b9964bdc2d1d4e8b456e",
+          "parentId": "0242486248f5d4f9b2afaa96",
+          "slotId": "mod_pistol_grip"
+        },
+        {
+          "_id": "b51f5043e7c9cda7156166fd",
+          "_tpl": "55d4887d4bdc2d962f8b4570",
+          "parentId": "0242486248f5d4f9b2afaa96",
+          "slotId": "mod_magazine"
+        },
+        {
+          "_id": "f2faaa94ef6212b26ba26daf",
+          "_tpl": "55d355e64bdc2d962f8b4569",
+          "parentId": "0242486248f5d4f9b2afaa96",
+          "slotId": "mod_reciever"
+        },
+        {
+          "_id": "43b1267d2b936d8084d589be",
+          "_tpl": "55d3632e4bdc2d972f8b4569",
+          "parentId": "f2faaa94ef6212b26ba26daf",
+          "slotId": "mod_barrel"
+        },
+        {
+          "_id": "1dfc23c7da0539652d290716",
+          "_tpl": "544a38634bdc2d58388b4568",
+          "parentId": "43b1267d2b936d8084d589be",
+          "slotId": "mod_muzzle"
+        },
+        {
+          "_id": "5bdefb115e967f5bcf52ddeb",
+          "_tpl": "5ae30e795acfc408fb139a0b",
+          "parentId": "43b1267d2b936d8084d589be",
+          "slotId": "mod_gas_block"
+        },
+        {
+          "_id": "23b35be8e00794c60ec3bbf7",
+          "_tpl": "5ae30db85acfc408fb139a05",
+          "parentId": "f2faaa94ef6212b26ba26daf",
+          "slotId": "mod_handguard"
+        },
+        {
+          "_id": "b689a3184ce12db1421e19d6",
+          "_tpl": "637f57a68d137b27f70c4968",
+          "parentId": "23b35be8e00794c60ec3bbf7",
+          "slotId": "mod_handguard"
+        },
+        {
+          "_id": "7daafde73daefa01247a2d04",
+          "_tpl": "5ae30bad5acfc400185c2dc4",
+          "parentId": "f2faaa94ef6212b26ba26daf",
+          "slotId": "mod_scope"
+        },
+        {
+          "_id": "6b4bcc1730261569e6af73fe",
+          "_tpl": "5649be884bdc2d79388b4577",
+          "parentId": "0242486248f5d4f9b2afaa96",
+          "slotId": "mod_stock"
+        },
+        {
+          "_id": "caf276b29b454999e9763f24",
+          "_tpl": "55d4ae6c4bdc2d8b2f8b456e",
+          "parentId": "6b4bcc1730261569e6af73fe",
+          "slotId": "mod_stock_000"
+        },
+        {
+          "_id": "caa9b789217e3506833d5e20",
+          "_tpl": "55d44fd14bdc2d962f8b456e",
+          "parentId": "0242486248f5d4f9b2afaa96",
+          "slotId": "mod_charge"
+        }
+      ]
+    },
+    "36292f7e5123adb29daa39ae": {
+      "name": "Woodland top",
+      "kind": "forge",
+      "countable": false,
+      "customizations": [
+        {
+          "id": "5d1f623386f7744bcd135833",
+          "type": "suite",
+          "from": "forge"
+        }
+      ]
+    },
+    "cad3fd41c4d9c16966974e90": {
+      "name": "Mystery medkit",
+      "kind": "forge",
+      "countable": true,
+      "custom": [
+        {
+          "kind": "camostore.mystery",
+          "data": {
+            "first": "544fb45d4bdc2dee738b4568",
+            "second": "590c678286f77426c9660122",
+            "third": "590c657e86f77412b013051d",
+            "count": 1
+          }
+        }
+      ],
+      "requirements": {
+        "custom": [
+          {
+            "kind": "camostore.quest",
+            "data": {
+              "quest": "5936d90786f7742b1420ba5b"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

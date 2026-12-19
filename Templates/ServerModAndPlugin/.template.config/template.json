@@ -1,0 +1,118 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "Hj",
+  "classifications": [
+    "SPT",
+    "Mod"
+  ],
+  "identity": "ExpansionStore.Templates.ServerModAndPlugin",
+  "groupIdentity": "ExpansionStore.Templates.ServerModAndPlugin",
+  "name": "Expansion Store mod with plugin",
+  "shortName": "expansionstore-plugin",
+  "description": "A server mod and a BepInEx plugin. Buying the card unlocks something in game.",
+  "defaultName": "MyStore",
+  "tags": {
+    "language": "C#",
+    "type": "solution"
+  },
+  "sourceName": "StoreModName",
+  "preferNameDirectory": true,
+  "forms": {
+    "noSymbols": {
+      "identifier": "replace",
+      "pattern": "[^a-z0-9]+",
+      "replacement": "-"
+    },
+    "noEdges": {
+      "identifier": "replace",
+      "pattern": "^-+|-+$",
+      "replacement": ""
+    },
+    "onlyLetters": {
+      "identifier": "replace",
+      "pattern": "[^a-z0-9]+",
+      "replacement": ""
+    },
+    "dashId": {
+      "identifier": "chain",
+      "steps": [
+        "lowerCaseInvariant",
+        "noSymbols",
+        "noEdges"
+      ]
+    },
+    "plainId": {
+      "identifier": "chain",
+      "steps": [
+        "lowerCaseInvariant",
+        "onlyLetters"
+      ]
+    },
+    "noQuotes": {
+      "identifier": "replace",
+      "pattern": "[\"\\\\]",
+      "replacement": ""
+    },
+    "same": {
+      "identifier": "identity"
+    }
+  },
+  "symbols": {
+    "spt": {
+      "type": "parameter",
+      "datatype": "string",
+      "defaultValue": "C:\\SPT",
+      "displayName": "SPT folder",
+      "description": "The folder with EscapeFromTarkov.exe"
+    },
+    "sptXml": {
+      "type": "derived",
+      "valueSource": "spt",
+      "valueTransform": "xmlEncode",
+      "replaces": "SPT_FOLDER_HERE"
+    },
+    "creator": {
+      "type": "parameter",
+      "datatype": "string",
+      "defaultValue": "YourName",
+      "displayName": "Author",
+      "description": "Your name, shown with your mod"
+    },
+    "authorText": {
+      "type": "derived",
+      "valueSource": "creator",
+      "valueTransform": "noQuotes",
+      "replaces": "AUTHOR_NAME"
+    },
+    "authorId": {
+      "type": "derived",
+      "valueSource": "creator",
+      "valueTransform": "plainId",
+      "replaces": "authorplainid"
+    },
+    "modSpace": {
+      "type": "derived",
+      "valueSource": "name",
+      "valueTransform": "safe_namespace",
+      "replaces": "StoreModSpace"
+    },
+    "modPlainId": {
+      "type": "derived",
+      "valueSource": "name",
+      "valueTransform": "plainId",
+      "replaces": "modplainid"
+    },
+    "modId": {
+      "type": "derived",
+      "valueSource": "name",
+      "valueTransform": "dashId",
+      "replaces": "mod-dash-id"
+    },
+    "modTitle": {
+      "type": "derived",
+      "valueSource": "name",
+      "valueTransform": "same",
+      "replaces": "MOD_TITLE"
+    }
+  }
+}

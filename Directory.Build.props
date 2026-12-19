@@ -1,0 +1,8 @@
+<Project>
+  <PropertyGroup>
+    <ExpansionStoreRepo Condition="'$(ExpansionStoreRepo)' == '' and Exists('$(MSBuildThisFileDirectory)..\Expansion Store')">$(MSBuildThisFileDirectory)..\Expansion Store</ExpansionStoreRepo>
+    <ExpansionStoreRepo Condition="'$(ExpansionStoreRepo)' == ''">$(MSBuildThisFileDirectory)..\ExpansionStore</ExpansionStoreRepo>
+    <References Condition="'$(References)' == '' and Exists('$(MSBuildThisFileDirectory)References')">$(MSBuildThisFileDirectory)References</References>
+    <References Condition="'$(References)' == ''">$(ExpansionStoreRepo)\References</References>
+  </PropertyGroup>
+</Project>

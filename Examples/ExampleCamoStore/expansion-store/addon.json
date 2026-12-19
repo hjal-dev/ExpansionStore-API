@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "example-camo-store",
+  "name": "Example Camo Store",
+  "author": "Example",
+  "version": "1.0.0",
+  "description": "Shows what an add-on can do: a weapon, clothing and a custom reward.",
+  "requiresStoreVersion": "1.0.0"
+}
