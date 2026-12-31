@@ -198,7 +198,7 @@ Use `expansionstore-plugin` for a server mod with a client plugin. See [Template
    ```csharp
    public Dictionary<string, SemanticVersioning.Range>? ModDependencies { get; init; } = new Dictionary<string, SemanticVersioning.Range>
    {
-       { "com.hj.expansionstore.server", new("~1.0.0") }
+       { "com.hj.expansionstore.server", new("^1.0.0") }
    };
    ```
 

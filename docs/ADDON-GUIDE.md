@@ -110,7 +110,7 @@ For a new mod, start with the template: `dotnet new install ExpansionStore.Templ
 ```csharp
 public Dictionary<string, SemanticVersioning.Range>? ModDependencies { get; init; } = new Dictionary<string, SemanticVersioning.Range>
 {
-    { "com.hj.expansionstore.server", new("~1.0.0") }
+    { "com.hj.expansionstore.server", new("^1.0.0") }
 };
 ```
 
