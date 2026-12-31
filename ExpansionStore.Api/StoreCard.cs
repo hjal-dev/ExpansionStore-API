@@ -71,6 +71,10 @@ public class StoreCard
 
     public List<string> MorePictures { get; } = new List<string>();
 
+    public List<string> BearVoicePreviews { get; } = new List<string>();
+
+    public List<string> UsecVoicePreviews { get; } = new List<string>();
+
     public List<CardItem> Items { get; } = new List<CardItem>();
 
     public List<Item> Build { get; } = new List<Item>();
