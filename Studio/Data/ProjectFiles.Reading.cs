@@ -30,6 +30,8 @@ public static partial class ProjectFiles
 
         JsonObject english = project.RawContent["locale"]?["en"] as JsonObject ?? new JsonObject();
         Dictionary<string, JsonObject> pages = IndexById(project.RawContent["pages"] as JsonArray);
+        Dictionary<string, JsonObject> offers = IndexById(project.RawContent["offers"] as JsonArray);
+        Dictionary<string, JsonObject> prices = IndexById(project.RawContent["prices"] as JsonArray);
         HashSet<string> placed = new HashSet<string>();
         ImageSource images = new ImageSource(folder, install, project, originals);
 
@@ -56,7 +58,7 @@ public static partial class ProjectFiles
             if (tab.PageId != null && pages.TryGetValue(tab.PageId, out JsonObject? page))
             {
                 tab.RawPage = (JsonObject)page.DeepClone();
-                ReadBlocks(tab, page["blocks"] as JsonArray, english, placed, images, project);
+                ReadBlocks(tab, page["blocks"] as JsonArray, english, offers, prices, placed, images, project);
             }
 
             project.Tabs.Add(tab);
@@ -73,7 +75,7 @@ public static partial class ProjectFiles
             tab.TargetTabId = ItemTrees.Text(placement, "tabId");
             tab.AtTop = ItemTrees.Text(placement, "position") == "top";
             tab.RawPage = (JsonObject)placement.DeepClone();
-            ReadBlocks(tab, placement["blocks"] as JsonArray, english, placed, images, project);
+            ReadBlocks(tab, placement["blocks"] as JsonArray, english, offers, prices, placed, images, project);
             project.Tabs.Add(tab);
         }
 
@@ -87,6 +89,8 @@ public static partial class ProjectFiles
         TabModel tab,
         JsonArray? blocks,
         JsonObject english,
+        Dictionary<string, JsonObject> offers,
+        Dictionary<string, JsonObject> prices,
         HashSet<string> placed,
         ImageSource images,
         TabProject project
@@ -96,7 +100,7 @@ public static partial class ProjectFiles
         {
             if (node is JsonObject block)
             {
-                tab.Offers.Add(ReadOffer(block, english, placed, images, project));
+                tab.Offers.Add(ReadOffer(block, english, offers, prices, placed, images, project));
             }
         }
     }
@@ -149,6 +153,8 @@ public static partial class ProjectFiles
     private static OfferModel ReadOffer(
         JsonObject block,
         JsonObject english,
+        Dictionary<string, JsonObject> offers,
+        Dictionary<string, JsonObject> prices,
         HashSet<string> placed,
         ImageSource images,
         TabProject project
@@ -177,7 +183,6 @@ public static partial class ProjectFiles
         model.Moving = images.Read(ItemTrees.Text(block, "movingImage"));
         model.MovingRepeats = ItemTrees.Text(block, "movingMode") == "loop";
 
-        Dictionary<string, JsonObject> offers = IndexById(project.RawContent["offers"] as JsonArray);
         if (!offers.TryGetValue(model.Id, out JsonObject? offer) || !placed.Add(model.Id))
         {
             model.Linked = true;
@@ -191,7 +196,6 @@ public static partial class ProjectFiles
         ReadParts(model, offer, english, images);
 
         model.Price = 0;
-        Dictionary<string, JsonObject> prices = IndexById(project.RawContent["prices"] as JsonArray);
         if (prices.TryGetValue(model.Id, out JsonObject? price))
         {
             model.RawPrice = (JsonObject)price.DeepClone();
