@@ -382,6 +382,12 @@ public partial class MainWindow
             return;
         }
 
+        if (_project.Folder != null && Projects.IsInside(Path.GetDirectoryName(dialog.FileName)!, _project.Folder))
+        {
+            MessageBox.Show(DesignWindow, "Pick a folder outside the add-on, or the zip would end up inside itself.", "Export");
+            return;
+        }
+
         ProjectFiles.ExportAddon(_project, _install!, dialog.FileName, window.InsideMod);
         Status.Text = "Exported to " + dialog.FileName;
     }

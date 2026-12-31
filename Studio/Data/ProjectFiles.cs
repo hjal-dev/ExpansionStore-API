@@ -219,21 +219,28 @@ public static partial class ProjectFiles
         }
 
         string temporary = zipPath + ".tmp";
-        using (FileStream stream = File.Create(temporary))
-        using (ZipArchive zip = new ZipArchive(stream, ZipArchiveMode.Create))
+        try
         {
-            foreach (string file in Directory.GetFiles(project.Folder, "*", SearchOption.AllDirectories))
+            using (FileStream stream = File.Create(temporary))
+            using (ZipArchive zip = new ZipArchive(stream, ZipArchiveMode.Create))
             {
-                string relative = Path.GetRelativePath(project.Folder, file).Replace('\\', '/');
-                if (relative.StartsWith(PictureKeeper.FolderName + "/", StringComparison.OrdinalIgnoreCase))
+                foreach (string file in Directory.GetFiles(project.Folder, "*", SearchOption.AllDirectories))
                 {
-                    continue;
+                    string relative = Path.GetRelativePath(project.Folder, file).Replace('\\', '/');
+                    if (relative.StartsWith(PictureKeeper.FolderName + "/", StringComparison.OrdinalIgnoreCase))
+                    {
+                        continue;
+                    }
+                    zip.CreateEntryFromFile(file, prefix + relative);
                 }
-                zip.CreateEntryFromFile(file, prefix + relative);
             }
-        }
 
-        File.Move(temporary, zipPath, true);
+            File.Move(temporary, zipPath, true);
+        }
+        finally
+        {
+            File.Delete(temporary);
+        }
     }
 
     private static JsonArray Texts(List<string> texts)
