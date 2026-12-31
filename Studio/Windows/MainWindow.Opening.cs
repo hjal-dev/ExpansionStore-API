@@ -115,7 +115,7 @@ public partial class MainWindow
         }
 
         string written = File.GetLastWriteTime(_install.SnapshotPath).ToString("d MMM yyyy HH:mm", CultureInfo.InvariantCulture);
-        DataStatus.Text = _snapshot.Items.Count.ToString("N0", CultureInfo.InvariantCulture) + " items � Server start " + written;
+        DataStatus.Text = _snapshot.Items.Count.ToString("N0", CultureInfo.InvariantCulture) + " items \u00B7 Server start " + written;
         _ = _preview.Start(_install);
         if (_tab == null && _browsing.Length == 0)
         {
