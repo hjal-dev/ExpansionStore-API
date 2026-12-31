@@ -125,6 +125,10 @@ public class OfferModel
     public bool PicturesEdited { get; set; }
     public List<ImageRef> MorePictures { get; set; } = new List<ImageRef>();
 
+    public List<ImageRef> BearVoicePreviews { get; set; } = new List<ImageRef>();
+
+    public List<ImageRef> UsecVoicePreviews { get; set; } = new List<ImageRef>();
+
     public List<ItemLine> Items { get; set; } = new List<ItemLine>();
     public List<TreeLine> Trees { get; set; } = new List<TreeLine>();
     public List<CustomizationLine> Customizations { get; set; } = new List<CustomizationLine>();

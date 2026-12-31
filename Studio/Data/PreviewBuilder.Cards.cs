@@ -154,6 +154,8 @@ public partial class PreviewBuilder
             picture["url"] = url.Length > 0 ? url : ItemTrees.Text(node, "imageUrl");
             picture["thumb"] = ItemTrees.Text(node, "thumbUrl");
             picture["sound"] = type == "Sound";
+            picture["faction"] = ItemTrees.Text(node, "faction");
+            picture["clips"] = node?["clips"]?.DeepClone();
             gallery.Add(picture);
         }
         if (gallery.Count == 0)

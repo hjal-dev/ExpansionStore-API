@@ -23,6 +23,8 @@ public static partial class OfferTools
         copy.Moving = from.Moving;
         copy.MovingRepeats = from.MovingRepeats;
         copy.MorePictures.AddRange(from.MorePictures);
+        copy.BearVoicePreviews.AddRange(from.BearVoicePreviews);
+        copy.UsecVoicePreviews.AddRange(from.UsecVoicePreviews);
         copy.PicturesEdited = from.MorePictures.Count > 0;
         copy.IsGroup = from.IsGroup;
         copy.PartsEdited = from.IsGroup;

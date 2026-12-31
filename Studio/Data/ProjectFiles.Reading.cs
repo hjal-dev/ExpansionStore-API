@@ -226,6 +226,22 @@ public static partial class ProjectFiles
         }
 
         JsonArray shown = offer["additionalDemonstrationItems"] as JsonArray ?? new JsonArray();
+        foreach (JsonNode? item in shown)
+        {
+            if (!IsVoiceGallery(item) || item?["clips"] is not JsonArray clips)
+            {
+                continue;
+            }
+
+            List<ImageRef> files = ItemTrees.Text(item, "faction") == "BEAR" ? model.BearVoicePreviews : model.UsecVoicePreviews;
+            foreach (JsonNode? clip in clips)
+            {
+                if (clip is JsonValue value && value.TryGetValue(out string? path) && path != null && images.Read(path) is ImageRef file)
+                {
+                    files.Add(file);
+                }
+            }
+        }
         for (int i = 1; i < shown.Count; i++)
         {
             string type = ItemTrees.Text(shown[i], "type");

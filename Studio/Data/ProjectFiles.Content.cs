@@ -254,7 +254,7 @@ public static partial class ProjectFiles
         JsonArray detailImages = new JsonArray();
         detailImages.Add(image);
         entry["detailImages"] = detailImages;
-        if (offer.PicturesEdited)
+        if (offer.PicturesEdited || offer.BearVoicePreviews.Count > 0 || offer.UsecVoicePreviews.Count > 0)
         {
             SetGallery(entry, offer);
         }
@@ -275,7 +275,7 @@ public static partial class ProjectFiles
     private static void SetGallery(JsonObject entry, OfferModel offer)
     {
         JsonArray gallery = new JsonArray();
-        if (offer.MorePictures.Count > 0)
+        if (offer.MorePictures.Count > 0 || offer.BearVoicePreviews.Count > 0 || offer.UsecVoicePreviews.Count > 0)
         {
             gallery.Add(GalleryPicture(offer.Wide?.Url ?? offer.Card?.Url ?? ""));
             foreach (ImageRef more in offer.MorePictures)
@@ -287,12 +287,42 @@ public static partial class ProjectFiles
         foreach (JsonNode? old in entry["additionalDemonstrationItems"] as JsonArray ?? new JsonArray())
         {
             string type = ItemTrees.Text(old, "type");
-            if (type.Length > 0 && type != "Image")
+            if (type.Length > 0 && type != "Image" && !IsVoiceGallery(old))
             {
                 gallery.Add(old!.DeepClone());
             }
         }
+        AddVoiceGallery(gallery, "BEAR", offer.BearVoicePreviews);
+        AddVoiceGallery(gallery, "USEC", offer.UsecVoicePreviews);
         SetOrRemove(entry, "additionalDemonstrationItems", gallery, gallery.Count > 0);
+    }
+
+    private static bool IsVoiceGallery(JsonNode? item)
+    {
+        string faction = ItemTrees.Text(item, "faction");
+        return item?["clips"] is JsonArray && (faction == "BEAR" || faction == "USEC");
+    }
+
+    private static void AddVoiceGallery(JsonArray gallery, string faction, List<ImageRef> files)
+    {
+        if (files.Count == 0)
+        {
+            return;
+        }
+
+        JsonArray clips = new JsonArray();
+        foreach (ImageRef file in files)
+        {
+            clips.Add(file.Url);
+        }
+        gallery.Add(
+            new JsonObject
+            {
+                ["type"] = "Sound",
+                ["faction"] = faction,
+                ["clips"] = clips,
+            }
+        );
     }
 
     private static JsonObject GalleryPicture(string url)

@@ -118,6 +118,10 @@ public partial class OfferEditor
             }
         }
 
+        if (!_offer.Linked)
+        {
+            ShowVoicePreviews();
+        }
         AddMoving();
         Ui.Label(_pictures, "Best size for this card: " + _offer.Shape.PixelWidth + " x " + _offer.Shape.PixelHeight + " pixels.");
         if (!_offer.Linked)

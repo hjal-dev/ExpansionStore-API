@@ -405,7 +405,7 @@
             '<div class="purchase-banner__inner"><div class="purchase-banner__media">' +
             (picture ? '<img class="purchase-banner__img purchase-banner__img--mono" alt="" src="' + esc(picture) + '">' : '') +
             '<div class="purchase-banner__scanlines"></div></div><div class="purchase-banner__meta">' +
-            '<div class="purchase-banner__title">&quot;' + esc(card.name) + '&quot; × 1</div>' +
+            '<div class="purchase-banner__title">&quot;' + esc(card.name) + '&quot; Ã— 1</div>' +
             '<div class="purchase-banner__subtitle">' + esc(card.subtitle) + '</div></div></div></div></div></div>' +
             '<div class="s-dialog__footer"><div class="purchase-confirm__footer"><div class="purchase-confirm__price-box">' +
             '<div class="purchase-confirm__price-box-currency"><div class="purchase-confirm__currency-wrapper">' +
@@ -547,6 +547,8 @@
         return html;
     }
 
+    var voiceAudio;
+
     function gallery(product) {
         var list = product.gallery;
         var html = '<div class="product-gallery">' +
@@ -555,11 +557,23 @@
         if (list.length > 1) {
             html += '<div class="product-gallery__thumbs">';
             list.forEach(function (picture, index) {
-                html += '<div class="product-gallery__thumb ' + (index === 0 ? 'product-gallery__thumb--active' : '') + '" data-picture="' + (picture.sound ? '' : esc(picture.url)) + '"><img src="' + esc(picture.thumb) + '" class="w-full h-full object-cover" alt draggable="false">';
+                var clips = Array.isArray(picture.clips) ? picture.clips : [];
+                var faction = picture.faction || '';
+                var tag = clips.length ? 'button' : 'div';
+                var classes = 'product-gallery__thumb ' + (index === 0 ? 'product-gallery__thumb--active' : '');
+                var attributes = clips.length
+                    ? ' type="button" aria-label="Preview ' + esc(faction) + ' voice" data-voice-clips="' + esc(JSON.stringify(clips)) + '"'
+                    : ' data-picture="' + (picture.sound ? '' : esc(picture.url)) + '"';
+                html += '<' + tag + ' class="' + classes + '"' + attributes + '>';
+                if (picture.thumb) {
+                    html += '<img src="' + esc(picture.thumb) + '" class="w-full h-full object-cover" alt draggable="false">';
+                } else if (faction) {
+                    html += '<span class="voice-preview-faction">' + esc(faction) + '</span>';
+                }
                 if (picture.sound) {
                     html += '<img class="textures-icon product-gallery__thumb__icon" src="' + SHOP + 'ExpansionsHub_Gallery_Icon_Sound.png" alt draggable="false">';
                 }
-                html += '<div class="product-gallery__thumb__vignette"></div></div>';
+                html += '<div class="product-gallery__thumb__vignette"></div></' + tag + '>';
             });
             html += '</div>';
         }
@@ -645,6 +659,10 @@
     }
 
     function render() {
+        if (voiceAudio) {
+            voiceAudio.pause();
+            voiceAudio = null;
+        }
         document.body.classList.toggle('esa-marks', state.marks);
         document.body.classList.toggle('esa-mixed', !state.ownTab && state.blocks.some(function (card) { return card.key; }));
         sidebar();
@@ -760,6 +778,22 @@
             product();
             return;
         }
+        var voice = target.closest('[data-voice-clips]');
+        if (voice) {
+            var clips = JSON.parse(voice.dataset.voiceClips);
+            var next = Number(voice.dataset.nextClip || 0);
+            var clip = clips[next];
+            if (typeof clip === 'string' && /^\/files\/shop\/[a-f0-9]{24}\.wav$/i.test(clip)) {
+                if (voiceAudio) {
+                    voiceAudio.pause();
+                }
+                voiceAudio = new Audio(clip);
+                voiceAudio.play().catch(function () {});
+                voice.dataset.nextClip = (next + 1) % clips.length;
+            }
+            return;
+        }
+
         var picture = target.closest('[data-picture]');
         if (picture && picture.dataset.picture) {
             document.querySelectorAll('.product-gallery__thumb').forEach(function (thumb) {

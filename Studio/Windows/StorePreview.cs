@@ -266,6 +266,8 @@ public class StorePreview : Grid
                 return "image/jpeg";
             case ".webm":
                 return "video/webm";
+            case ".wav":
+                return "audio/wav";
             case ".woff":
                 return "font/woff";
             default:

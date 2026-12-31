@@ -71,6 +71,8 @@ public static partial class ProjectFiles
                 AddImage(images, offer.Purchase);
                 AddImage(images, offer.Moving);
                 images.AddRange(offer.MorePictures);
+                images.AddRange(offer.BearVoicePreviews);
+                images.AddRange(offer.UsecVoicePreviews);
                 foreach (PartLine part in offer.Parts)
                 {
                     AddImage(images, part.Picture);
