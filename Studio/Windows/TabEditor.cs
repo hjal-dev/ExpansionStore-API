@@ -108,6 +108,39 @@ public class TabEditor
             SetPage,
             "Switch this off for a tab that only holds sub-tabs"
         );
+        ShowRandomSales();
+    }
+
+    private void ShowRandomSales()
+    {
+        if (_tab.Offers.Count == 0)
+        {
+            return;
+        }
+
+        int allowed = 0;
+        foreach (OfferModel offer in _tab.Offers)
+        {
+            if (offer.Shown.RandomSale)
+            {
+                allowed++;
+            }
+        }
+
+        Ui.Heading(_panel, "Random sales");
+        Ui.Label(_panel, "The store can pick " + allowed + " of the " + _tab.Offers.Count + " cards in this tab for its Daily Deals.");
+        WrapPanel buttons = Ui.Buttons(_panel);
+        Ui.Button(buttons, "Allow for all cards", () => SetRandomSales(true), "Each card also has its own switch under its price");
+        Ui.Button(buttons, "Turn off for all cards", () => SetRandomSales(false), "The store never touches these prices");
+    }
+
+    private void SetRandomSales(bool on)
+    {
+        foreach (OfferModel offer in _tab.Offers)
+        {
+            offer.Shown.RandomSale = on;
+        }
+        Rebuilt?.Invoke();
     }
 
     private void ShowPlacement()
@@ -142,6 +175,7 @@ public class TabEditor
         {
             Ui.Label(_panel, "Other add-ons can use this spot too.");
         }
+        ShowRandomSales();
     }
 
     private void SetPage(bool on)
