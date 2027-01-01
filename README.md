@@ -204,6 +204,8 @@ Use `expansionstore-plugin` for a server mod with a client plugin. See [Template
 
    Declare Expansion Store on your mod page too. SPT skips mod loading if a required dependency is missing.
 
+   Using something that came after 1.0, like `AllowRandomSales()`? Ask for `{ "com.hj.expansionstore", new("^1.1.0") }` instead. The older id above works with every 1.x store, but always counts as 1.0.x.
+
 4. Inject `StoreApi` into a `PostLoad` service and register in `OnLoadAsync`.
 
 ## Quick start

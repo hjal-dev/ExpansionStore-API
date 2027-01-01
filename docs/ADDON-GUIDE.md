@@ -116,6 +116,8 @@ public Dictionary<string, SemanticVersioning.Range>? ModDependencies { get; init
 
 Without the store, SPT then says: `requires: com.hj.expansionstore.server to be installed`. SPT starts without any mods in that case, so mention it on your mod page.
 
+Using something that came after 1.0, like `AllowRandomSales()`? Ask for `{ "com.hj.expansionstore", new("^1.1.0") }` instead. The older id above works with every 1.x store, but always counts as 1.0.x.
+
 ### Tabs and cards
 
 Register them while the server starts. Later is refused.
