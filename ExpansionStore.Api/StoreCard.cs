@@ -57,6 +57,8 @@ public class StoreCard
 
     public bool IsFeature { get; private set; }
 
+    public bool CanGoOnRandomSale { get; private set; }
+
     public string Picture { get; set; } = "";
 
     public string ProductPicture { get; set; } = "";
@@ -199,6 +201,12 @@ public class StoreCard
     public StoreCard SetDescription(string language, string text)
     {
         Descriptions[language] = text ?? "";
+        return this;
+    }
+
+    public StoreCard AllowRandomSales()
+    {
+        CanGoOnRandomSale = true;
         return this;
     }
 
