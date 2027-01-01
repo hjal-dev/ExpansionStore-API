@@ -109,6 +109,7 @@ public class OfferModel
     public string Description { get; set; } = "";
     public int Price { get; set; } = 100;
     public int OldPrice { get; set; }
+    public bool RandomSale { get; set; }
     public string Tag { get; set; } = "";
     public bool Countable { get; set; } = true;
     public string ProductTint { get; set; } = "";

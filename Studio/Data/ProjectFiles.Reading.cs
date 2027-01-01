@@ -321,6 +321,7 @@ public static partial class ProjectFiles
                 }
             );
         }
+        model.RandomSale = Flag(grant, "randomSale");
         model.FoundInRaid = Flag(grant, "foundInRaid");
         model.Exchange = Flag(grant, "exchange");
         model.RequiresMod = ItemTrees.Text(grant, "requiresMod");

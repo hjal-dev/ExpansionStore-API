@@ -96,6 +96,7 @@ public static partial class ProjectFiles
         }
         SetOrRemove(grant, "traderUnlocks", unlocks, offer.TraderUnlocks.Count > 0);
         SetOrRemove(grant, "feature", true, offer.Feature);
+        SetOrRemove(grant, "randomSale", true, offer.RandomSale);
         SetOrRemove(grant, "foundInRaid", true, offer.FoundInRaid);
         SetOrRemove(grant, "exchange", true, offer.Exchange);
         SetOrRemove(grant, "requiresMod", offer.RequiresMod, offer.RequiresMod.Length > 0);

@@ -103,6 +103,17 @@ public partial class OfferEditor
         before.FontSize = 18;
         before.ToolTip = "Set to 0 for no sale.";
         AddPriceHint();
+        Ui.Toggle(
+            _panel,
+            "Allow random sales",
+            _offer.RandomSale,
+            delegate(bool on)
+            {
+                _offer.RandomSale = on;
+                Edited?.Invoke();
+            },
+            "On: the store can pick this card for its Daily Deals and lower the price for a day. Off: the store never touches the price"
+        );
 
         Grid looks = Ui.Pair(_panel);
         AddShapes(Ui.Side(looks, false));

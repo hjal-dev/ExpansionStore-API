@@ -13,6 +13,7 @@ public static partial class OfferTools
         copy.Description = from.Description;
         copy.Price = from.Price;
         copy.OldPrice = from.OldPrice;
+        copy.RandomSale = from.RandomSale;
         copy.Tag = from.Tag;
         copy.Countable = from.Countable;
         copy.ProductTint = from.ProductTint;
