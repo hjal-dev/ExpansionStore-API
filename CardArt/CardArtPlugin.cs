@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace ExpansionStore.CardArt
 {
-    [BepInPlugin("com.hj.expansionstore.cardart", "Expansion Store Card Art", "1.0.0")]
+    [BepInPlugin("com.hj.expansionstore.cardart", "Expansion Store Card Art", "1.1.0")]
     [BepInDependency("com.hj.expansionstore")]
     public class CardArtPlugin : BaseUnityPlugin
     {
