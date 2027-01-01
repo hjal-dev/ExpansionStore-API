@@ -359,6 +359,18 @@ store.EndSale("my-store");
 - A sale works on top of `SetPrice` and `PriceFor`, and isn't saved. `GetSales()` lists the running ones.
 - TarCoin exchange offers never go on sale.
 
+#### Random sales
+
+The store puts a few random cards in its **Daily Deals** tab each day. Your cards only take part if you allow it:
+
+```csharp
+card.AllowRandomSales();
+```
+
+- The server owner picks how many cards and how big the sale is, 15 to 35% by default.
+- Cards that cost less than 20 TarCoins, already have an old price, or sit in the Tokens tab are never picked.
+- In Expansion Store Studio: **Allow random sales** under the price, or **Allow for all cards** on the tab.
+
 ### Discount codes
 
 ```csharp

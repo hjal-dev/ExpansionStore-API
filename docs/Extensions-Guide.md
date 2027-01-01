@@ -77,6 +77,7 @@ Every list is optional.
 | `coveredOffers` | Other offers the user also owns after this one |
 | `gift` | A gift code from SPT's `configs/gifts.json`. Once per profile, also when it was redeemed in the chat |
 | `requirements` | `level`, `maxLevel`, `prestige`, `traders` and `ownedOffers`, all optional. A locked card shows what's missing |
+| `randomSale` | `true` lets the store pick this card for its Daily Deals and lower the price for a day |
 | `exchange` | `true` counts the price towards the exchange limit in `config.json` |
 | `problem` | Any text here makes the card unavailable, with the text as the reason |
 | `custom`, `requirements.custom` | Rewards and locks from other mods: `[{ "kind": "mymod.surprise", "data": { "item": "..." } }]` |
