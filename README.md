@@ -186,7 +186,7 @@ Use `expansionstore-plugin` for a server mod with a client plugin. See [Template
 1. Reference `ExpansionStore.Api` from NuGet or the installed server mod. Leave the DLL out of your release.
 
    ```xml
-   <PackageReference Include="ExpansionStore.Api" Version="1.0.0">
+   <PackageReference Include="ExpansionStore.Api" Version="1.1.0">
      <PrivateAssets>all</PrivateAssets>
      <ExcludeAssets>runtime</ExcludeAssets>
    </PackageReference>
@@ -367,6 +367,7 @@ The store puts a few random cards in its **Daily Deals** tab each day. Your card
 card.AllowRandomSales();
 ```
 
+- Needs Expansion Store 1.1.0 or newer.
 - The server owner picks how many cards and how big the sale is, 15 to 35% by default.
 - Cards that cost less than 20 TarCoins, already have an old price, or sit in the Tokens tab are never picked.
 - In Expansion Store Studio: **Allow random sales** under the price, or **Allow for all cards** on the tab.

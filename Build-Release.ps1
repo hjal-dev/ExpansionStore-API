@@ -1,4 +1,4 @@
-param([string]$Version = '1.0.0')
+param([string]$Version = '1.1.0')
 
 $ErrorActionPreference = 'Stop'
 if (-not $env:NUGET_PACKAGES -and (Test-Path 'H:\DevTools\nuget')) {
