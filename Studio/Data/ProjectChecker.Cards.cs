@@ -109,6 +109,18 @@ public partial class ProjectChecker
         {
             Error("the price before the sale has to be higher than the price.");
         }
+        if (offer.RandomSale && offer.OldPrice > offer.Price)
+        {
+            Warn("it already has a sale price, so the store never picks it for a random sale.");
+        }
+        if (offer.RandomSale && offer.Exchange)
+        {
+            Warn("it's an exchange card, so the store never picks it for a random sale.");
+        }
+        if (offer.RandomSale && tab.TargetTabId == Snapshot.TokensTabId)
+        {
+            Warn("cards in the Tokens tab never go on a random sale.");
+        }
         if (offer.Card == null)
         {
             Warn("it has no picture. Studio adds a plain background when you save.");
